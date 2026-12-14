@@ -52,7 +52,7 @@ object AchievementsData {
             issuer = "IEEE Madhya Pradesh Section · MANIT Bhopal",
             year = "2025",
             caption = "Presented research paper at the 1st International Conference on Recent Trends in Computing and Smart Mobility, MANIT Bhopal.",
-            imageUrl = "images/achievements/ResearchPaper1.jpeg",
+            imageUrl = "images/achievements/ResearchPaper1.webp",
             // Canonical IEEE Xplore URL: the share link carried tracking query params.
             href = "https://ieeexplore.ieee.org/document/11506699",
             hrefLabel = "View on IEEE Xplore",
@@ -63,20 +63,20 @@ object AchievementsData {
             issuer = "Union Bank of India · PSBs Hackathon Series",
             year = "2025",
             caption = "Led the team to win the Special Category, awarded a ₹1 lakh prize.",
-            imageUrl = "images/achievements/PSB_Hackathon_win.jpeg",
+            imageUrl = "images/achievements/PSB_Hackathon_win.webp",
         ),
         Recognition(
             id = "hackfusion-bog",
             title = "HackFusion — Felicitated by Board of Governance",
             issuer = "HackFusion National Hackathon",
             caption = "Served as Vice President and co-organizer; felicitated by the Board of Governance.",
-            imageUrl = "images/achievements/BOG_hackfusion_pic.jpeg",
+            imageUrl = "images/achievements/BOG_hackfusion_pic.webp",
         ),
         Recognition(
             id = "best-performer-club",
             title = "Best Performer Club of the Year",
             caption = "Won against clubs a decade older, just two years after founding.",
-            imageUrl = "images/achievements/WellPerformerClubPic.jpeg",
+            imageUrl = "images/achievements/WellPerformerClubPic.webp",
         ),
 
     )

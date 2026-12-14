@@ -30,7 +30,7 @@ private val projects = listOf(
     Project(
         title = "ADlyser",
         description = "Context-aware ad-break placement for long-form video: a LangGraph agent pipeline finds natural cut points, times breaks against pacing rules, and matches brands to scenes — output is a playable IAB VMAP manifest.",
-        imageUrl = "images/projectthumbnails/adlyser.png",
+        imageUrl = "images/projectthumbnails/adlyser.webp",
         mainTechStack = "FastAPI · LangGraph",
         otherTechStack = "DeepSeek Vision, React, Terraform, AWS",
         icons = listOf(
@@ -46,7 +46,7 @@ private val projects = listOf(
     Project(
         title = "NoRefund",
         description = "Offline desktop app that counts tokens and estimates LLM API cost across 21 models before you spend a cent — analysis never leaves your machine.",
-        imageUrl = "images/projectthumbnails/norefund.png",
+        imageUrl = "images/projectthumbnails/norefund.webp",
         mainTechStack = "React · TypeScript",
         otherTechStack = "Python, pywebview, Vite",
         icons = listOf(
@@ -61,7 +61,7 @@ private val projects = listOf(
     Project(
         title = "RFPilot",
         description = "Agentic Map→Reduce→Consolidate pipeline that turns messy RFP PDFs and HTML bids into clean, structured JSON.",
-        imageUrl = "images/projectthumbnails/rfpilot.png",
+        imageUrl = "images/projectthumbnails/rfpilot.webp",
         mainTechStack = "Python",
         otherTechStack = "Docling, DeepSeek, asyncio",
         icons = listOf(Res.Logo.PYTHON_LOGO, Res.Logo.DEEPSEEK_LOGO, Res.Logo.GITHUB_LOGO),
@@ -70,7 +70,7 @@ private val projects = listOf(
     Project(
         title = "VR-ETL",
         description = "Vectorless, agentic RAG over long reports — a PageIndex tree, LangGraph orchestration, and streamed answers with citations, no vector database.",
-        imageUrl = "images/projectthumbnails/vretl.png",
+        imageUrl = "images/projectthumbnails/vretl.webp",
         mainTechStack = "FastAPI · LangGraph",
         otherTechStack = "PageIndex, DeepSeek, Sympy",
         icons = listOf(
@@ -110,7 +110,7 @@ private val projects = listOf(
     Project(
         title = "ICRS",
         description = "AI grievance platform with RAG + pgvector semantic search, role-based React/Spring portals, and JWT security.",
-        imageUrl = "images/projectthumbnails/icrs.png",
+        imageUrl = "images/projectthumbnails/icrs.webp",
         mainTechStack = "Spring Boot · React",
         otherTechStack = "PostgreSQL + pgvector, RAG, JWT",
         icons = listOf(Res.Logo.JAVA_LOGO, Res.Logo.SPRING_BOOT_LOGO, Res.Logo.GITHUB_LOGO),
