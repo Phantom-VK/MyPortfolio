@@ -24,6 +24,7 @@ import com.vikramaditya.portfolio.utils.theme.Type
 import com.vikramaditya.portfolio.utils.theme.colors
 import com.vikramaditya.portfolio.utils.theme.fontFace
 import com.vikramaditya.portfolio.utils.theme.textStyle
+import com.vikramaditya.portfolio.widgets.EmailButton
 import com.vikramaditya.portfolio.widgets.ThemeSwitchButton
 import kotlinx.browser.document
 import kotlinx.browser.window
@@ -164,6 +165,7 @@ fun Header(modifier: Modifier) {
                 HeaderItem("Contact", isActive = currentSection == "contact", breakpoint = breakpoint) {
                     scrollToSection("contact")
                 }
+                EmailButton(colorMode)
                 ThemeSwitchButton(colorMode = colorMode) { colorMode = colorMode.opposite }
             }
         }
