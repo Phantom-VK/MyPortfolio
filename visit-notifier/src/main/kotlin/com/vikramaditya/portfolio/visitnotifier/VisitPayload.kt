@@ -15,6 +15,31 @@ data class VisitPayload(
     val screenHeight: Int? = null,
     val colorMode: String? = null,
     val sessionId: String,
+    /** Channel tag from `?src=` (e.g. github, resume). Sanitised by [VisitValidator]. */
+    val src: String? = null,
+    /** Per-person tag from `?ref=` (e.g. acme-hr). Sanitised by [VisitValidator]. */
+    val ref: String? = null,
+    /** Random id kept in the visitor's localStorage so a returning browser is recognisable. */
+    val visitorId: String? = null,
+    /** How many sessions this browser has opened, counting this one. */
+    val visitCount: Int? = null,
+)
+
+/** A deliberate click, as opposed to a page view. */
+@Serializable
+data class ActionPayload(
+    val action: String,
+    val path: String,
+    val sessionId: String,
+    val src: String? = null,
+    val ref: String? = null,
+    val visitorId: String? = null,
+)
+
+data class AcceptedAction(
+    val payload: ActionPayload,
+    val requestMetadata: RequestMetadata,
+    val receivedAtIso: String,
 )
 
 data class RequestMetadata(

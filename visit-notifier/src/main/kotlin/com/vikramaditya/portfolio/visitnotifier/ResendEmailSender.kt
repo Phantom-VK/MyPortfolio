@@ -33,21 +33,55 @@ class ResendEmailSender(
     }
 
     override fun sendVisitNotification(visit: AcceptedVisit) {
-        val apiKey = config.resendApiKey
         val payload = visit.payload
+        val tag = listOfNotNull(payload.src?.let { "src=$it" }, payload.ref?.let { "ref=$it" })
+            .joinToString(" ")
+            .let { if (it.isEmpty()) "" else " [$it]" }
+        val returning = if ((payload.visitCount ?: 1) > 1) " (returning)" else ""
+        send(
+            subject = "Portfolio visit$tag$returning: ${payload.path}",
+            text = buildBody(visit),
+            logLabel = payload.path,
+        )
+    }
 
-        val emailBody = buildBody(visit)
+    override fun sendActionNotification(action: AcceptedAction) {
+        val payload = action.payload
+        val tag = listOfNotNull(payload.src?.let { "src=$it" }, payload.ref?.let { "ref=$it" })
+            .joinToString(" ")
+            .let { if (it.isEmpty()) "" else " [$it]" }
+        send(
+            subject = "Portfolio action: ${payload.action}$tag",
+            text = """
+                A visitor took an action.
+
+                Action     : ${payload.action}
+                Timestamp  : ${action.receivedAtIso}
+                IP         : ${action.requestMetadata.ip}
+                Path       : ${payload.path}
+                Source     : ${payload.src ?: "(none)"}
+                Ref        : ${payload.ref ?: "(none)"}
+                Visitor ID : ${payload.visitorId ?: "(none)"}
+                Session ID : ${payload.sessionId}
+                User-Agent : ${action.requestMetadata.userAgentHeader ?: "(unknown)"}
+            """.trimIndent(),
+            logLabel = payload.action,
+        )
+    }
+
+    private fun send(subject: String, text: String, logLabel: String) {
+        val apiKey = config.resendApiKey
 
         val requestBody = buildJsonObject {
             put("from", config.visitNotifyFrom)
             putJsonArray("to") { add(config.visitNotifyTo) }
-            put("subject", "Portfolio visit: ${payload.path}")
-            put("text", emailBody)
+            put("subject", subject)
+            put("text", text)
         }
 
         val bodyBytes = json.encodeToString(requestBody).toByteArray(Charsets.UTF_8)
 
-        logger.info("resend_attempt to=${config.visitNotifyTo} path=${payload.path}")
+        logger.info("resend_attempt to=${config.visitNotifyTo} path=$logLabel")
 
         val url = URL(RESEND_API_URL)
         val connection = (url.openConnection() as HttpURLConnection).apply {
@@ -73,9 +107,9 @@ class ResendEmailSender(
             }.getOrElse { "(could not read response body)" }
 
             if (status in 200..299) {
-                logger.info("resend_success status=$status path=${payload.path} response=$responseBody")
+                logger.info("resend_success status=$status path=$logLabel response=$responseBody")
             } else {
-                logger.severe("resend_failed status=$status path=${payload.path} response=$responseBody")
+                logger.severe("resend_failed status=$status path=$logLabel response=$responseBody")
                 throw RuntimeException("Resend API returned HTTP $status: $responseBody")
             }
         } finally {
@@ -103,6 +137,10 @@ class ResendEmailSender(
             Screen     : $screen
             Color mode : ${payload.colorMode ?: "(unknown)"}
             Session ID : ${payload.sessionId}
+            Source     : ${payload.src ?: "(none)"}
+            Ref        : ${payload.ref ?: "(none)"}
+            Visitor ID : ${payload.visitorId ?: "(none)"}
+            Visit #    : ${payload.visitCount ?: "(unknown)"}
             Origin     : ${metadata.origin ?: "(unknown)"}
             X-Fwd-For  : ${metadata.forwardedFor ?: "(none)"}
         """.trimIndent()

@@ -22,6 +22,7 @@ class VisitServer(
         val server = HttpServer.create(InetSocketAddress(config.port), 0)
         server.createContext("/health") { exchange -> handler.handleHealth(exchange) }
         server.createContext("/api/visit") { exchange -> handler.handleVisit(exchange) }
+        server.createContext("/api/action") { exchange -> handler.handleAction(exchange) }
         server.executor = Executors.newFixedThreadPool(4)
         server.start()
         return server
