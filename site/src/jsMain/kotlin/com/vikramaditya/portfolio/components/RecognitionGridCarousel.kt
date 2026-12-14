@@ -29,6 +29,7 @@ import com.vikramaditya.portfolio.utils.theme.textStyle
 import com.varabyte.kobweb.compose.css.AnimationIterationCount
 import org.jetbrains.compose.web.css.px
 import org.jetbrains.compose.web.css.s
+import org.jetbrains.compose.web.dom.A
 import org.jetbrains.compose.web.dom.Button
 import org.jetbrains.compose.web.dom.Div
 import org.jetbrains.compose.web.dom.Img
@@ -195,6 +196,27 @@ private fun GridCarouselCaption(item: Recognition, c: ThemeColors) {
                     .color(c.textSecondary)
                     .then(GridCarouselCaptionBodyStyle.toModifier())
             )
+        }
+        // Outside the line-clamped caption, so a long description can never hide the link.
+        item.href?.let { href ->
+            val linkLabel = item.hrefLabel ?: "View"
+            A(
+                href = href,
+                attrs = Modifier
+                    .margin(top = Space.xs)
+                    .textStyle(Type.Micro)
+                    .fontFace(Font.DISPLAY)
+                    .color(c.accent)
+                    .styleModifier {
+                        property("text-decoration", "underline")
+                        property("text-underline-offset", "3px")
+                    }
+                    .toAttrs {
+                        attr("target", "_blank")
+                        attr("rel", "noopener noreferrer")
+                        attr("aria-label", "$linkLabel: ${item.title} (opens in a new tab)")
+                    }
+            ) { Text("$linkLabel ↗") }
         }
     }
 }

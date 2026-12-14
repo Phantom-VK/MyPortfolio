@@ -18,8 +18,10 @@ data class Recognition(
     val imageUrl: String? = null,
     /** Leave empty for a decorative image; the card is already labelled by [title]. */
     val imageAlt: String = "",
-    /** Optional link to a certificate or write-up. Rendered only on the active card. */
+    /** Optional link to a certificate or paper, shown as a link under the card's caption. */
     val href: String? = null,
+    /** Link text for [href]; defaults to "View". */
+    val hrefLabel: String? = null,
     /** Feeds the `<img>` width/height attributes to reserve space and avoid layout shift. */
     val intrinsicWidth: Int? = null,
     val intrinsicHeight: Int? = null,
@@ -51,6 +53,9 @@ object AchievementsData {
             year = "2025",
             caption = "Presented research paper at the 1st International Conference on Recent Trends in Computing and Smart Mobility, MANIT Bhopal.",
             imageUrl = "images/achievements/ResearchPaper1.jpeg",
+            // Canonical IEEE Xplore URL: the share link carried tracking query params.
+            href = "https://ieeexplore.ieee.org/document/11506699",
+            hrefLabel = "View on IEEE Xplore",
         ),
         Recognition(
             id = "psb-idea-hackathon",

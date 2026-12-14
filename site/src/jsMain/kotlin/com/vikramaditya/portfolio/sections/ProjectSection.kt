@@ -96,7 +96,7 @@ private val projects = listOf(
             Res.Logo.DOCKER_LOGO,
             Res.Logo.GITHUB_LOGO,
         ),
-        href = "https://github.com/Phantom-VK",
+        href = "https://github.com/Phantom-VK/MLOPS-Network-Security-System",
     ),
     Project(
         title = "AgentTuring Math Tutor",
@@ -105,7 +105,7 @@ private val projects = listOf(
         mainTechStack = "AI/ML",
         otherTechStack = "LangGraph, Qdrant, Tavily MCP, FastAPI",
         icons = listOf(Res.Logo.PYTHON_LOGO, Res.Logo.LANGGRAPH_LOGO, Res.Logo.GITHUB_LOGO),
-        href = "https://github.com/Phantom-VK/agentturing",
+        href = "https://github.com/Phantom-VK/AgentTuring",
     ),
     Project(
         title = "ICRS",
