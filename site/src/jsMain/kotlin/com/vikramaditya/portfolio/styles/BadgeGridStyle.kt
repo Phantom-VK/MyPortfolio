@@ -25,8 +25,8 @@ val BadgeGridStyle = CssStyle.base {
         .fillMaxWidth()
         .styleModifier {
             property("display", "grid")
-            property("grid-template-columns", "repeat(auto-fill, minmax(128px, 1fr))")
-            property("gap", "12px")
+            property("grid-template-columns", "repeat(auto-fill, minmax(200px, 1fr))")
+            property("gap", "16px")
         }
 }
 
@@ -51,12 +51,16 @@ val BadgeTileStyle = CssStyle {
     }
 }
 
-/** Fixed-height image box so every tile lines up regardless of the source badge's aspect ratio. */
+/**
+ * Fixed-height image box so every tile lines up regardless of the image's aspect ratio. 120px:
+ * tall enough that a collage of several certificates stays recognisable, short enough that
+ * the thin LeetCode strip is not dwarfed by its neighbours.
+ */
 val BadgeImageBoxStyle = CssStyle.base {
     Modifier
         .fillMaxWidth()
         .styleModifier {
-            property("height", "64px")
+            property("height", "120px")
             property("display", "flex")
             property("align-items", "center")
             property("justify-content", "center")
