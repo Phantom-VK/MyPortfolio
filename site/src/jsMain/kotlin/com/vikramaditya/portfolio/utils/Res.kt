@@ -62,7 +62,9 @@ object Res {
     object String {
         const val NAME = "Vikramaditya"
         const val MY_EMAIL = "mailto:vikramadityakhupse@gmail.com"
-        const val RESUME_URL = "https://drive.google.com/drive/folders/1izi_woduWACltXpALTIlfUNDmbEKJurJ?usp=sharing"
+        // Relative to the site root, like the image paths above, so it resolves under the
+        // /MyPortfolio base path on GitHub Pages. The PDF has the phone number redacted.
+        const val RESUME_URL = "resume/Vikramaditya-Khupse-Resume.pdf"
         const val PYTHON_CODE = """class Profile:
     def __init__(self):
         self.name = "Vikramaditya Khupse"
