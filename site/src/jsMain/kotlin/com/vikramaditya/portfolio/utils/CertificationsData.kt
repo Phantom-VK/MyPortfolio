@@ -72,29 +72,5 @@ object CertificationsData {
             intrinsicWidth = 640,
             intrinsicHeight = 476,
         ),
-        Recognition(
-            id = "glide-level-1",
-            title = "Glide Certified",
-            caption = "Glide Certification — Level 1",
-            imageUrl = "images/certifications/glide-level1.webp",
-            intrinsicWidth = 640,
-            intrinsicHeight = 390,
-        ),
-        Recognition(
-            id = "glide-level-2",
-            title = "Glide Certified",
-            caption = "Glide Certification — Level 2",
-            imageUrl = "images/certifications/glide-level2.webp",
-            intrinsicWidth = 640,
-            intrinsicHeight = 378,
-        ),
-        Recognition(
-            id = "glide-level-3",
-            title = "Glide Certified",
-            caption = "Glide Certification — Level 3",
-            imageUrl = "images/certifications/glide-level3.webp",
-            intrinsicWidth = 640,
-            intrinsicHeight = 376,
-        ),
     )
 }
