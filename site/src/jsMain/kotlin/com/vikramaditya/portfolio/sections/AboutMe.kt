@@ -75,10 +75,11 @@ fun AboutMe() {
         )
 
         SpanText(
-            text = "I love computers and tech. " +
-                    "Currently an Agentic AI Automation Engineer at Emplay Analytics, building agentic AI workflows into enterprise software and owning an ML forecasting system for a giant telecom client. " +
-                    "Main focus areas are AI/ML research and applications, and full stack development. " +
-                    "To be honest, I can work on anything related to computers.",
+            // The lead line above carries the "I love computers" idea, and Experience
+            // owns what I'm doing now and where, so neither is repeated here.
+            text = "AI/ML and full-stack engineer. I build agentic AI workflows, RAG systems and " +
+                    "forecasting models, plus the CI/CD and cloud plumbing to ship them. " +
+                    "Qualified GATE Data Science & AI 2026, with a paper published at IEEE RCSM 2025.",
             modifier = Modifier
                 .textStyle(Type.Body)
                 .fontFace(Font.BODY)
