@@ -31,7 +31,10 @@ import org.jetbrains.compose.web.css.*
 import org.w3c.dom.events.Event
 
 /** Anchor ids in page order. Scroll-spy walks this, so a new section must be added here. */
-private val NAV_SECTIONS = listOf("home", "about-me", "projects", "achievements", "contact")
+// "tech-stack" has no tab of its own: listing it just stops the Credentials tab from
+// staying lit while Tools & Technologies is on screen.
+private val NAV_SECTIONS =
+    listOf("home", "about-me", "experience", "achievements", "tech-stack", "projects", "contact")
 
 @OptIn(DelicateApi::class)
 @Composable
@@ -131,19 +134,34 @@ fun Header(modifier: Modifier) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-                HeaderItem("Home", isOnline = currentSection == "home", breakpoint = breakpoint) {
-                    scrollToTop()
+                // "Home" is dropped on phones to make room: the hero is the top of the page and
+                // the back-to-top button already covers getting back to it.
+                if (breakpoint > Breakpoint.SM) {
+                    HeaderItem("Home", isActive = currentSection == "home", breakpoint = breakpoint) {
+                        scrollToTop()
+                    }
                 }
-                HeaderItem("About", isOnline = currentSection == "about-me", breakpoint = breakpoint) {
+                HeaderItem("About", isActive = currentSection == "about-me", breakpoint = breakpoint) {
                     scrollToSection("about-me")
                 }
-                HeaderItem("Projects", isOnline = currentSection == "projects", breakpoint = breakpoint) {
-                    scrollToSection("projects")
+                HeaderItem(
+                    "Experience", shortLabel = "Work",
+                    isActive = currentSection == "experience", breakpoint = breakpoint
+                ) {
+                    scrollToSection("experience")
                 }
-                HeaderItem("Awards", isOnline = currentSection == "achievements", breakpoint = breakpoint) {
+                // Achievements, Certifications and Badges are one run of sections; the
+                // scroll-spy keeps this tab active across all three until Projects.
+                HeaderItem(
+                    "Credentials", shortLabel = "Certs",
+                    isActive = currentSection == "achievements", breakpoint = breakpoint
+                ) {
                     scrollToSection("achievements")
                 }
-                HeaderItem("Contact", isOnline = currentSection == "contact", breakpoint = breakpoint) {
+                HeaderItem("Projects", isActive = currentSection == "projects", breakpoint = breakpoint) {
+                    scrollToSection("projects")
+                }
+                HeaderItem("Contact", isActive = currentSection == "contact", breakpoint = breakpoint) {
                     scrollToSection("contact")
                 }
                 ThemeSwitchButton(colorMode = colorMode) { colorMode = colorMode.opposite }
