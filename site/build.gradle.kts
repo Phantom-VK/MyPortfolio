@@ -21,22 +21,20 @@ val visitNotifyApiBaseUrl = providers.gradleProperty("visitNotifyApiBaseUrl")
     .orElse("")
 
 val siteUrl = "https://phantom-vk.github.io/MyPortfolio/"
-val siteDescription = "Vikramaditya Khupse — IT Engineer specializing in AI/ML, GenAI, Agentic AI, " +
-        "and full-stack development. Explore projects, experience, and skills."
+// Same string as `HOME_PAGE_TITLE` in pages/Index.kt (the resume headline).
+val siteTitle = "Vikramaditya Khupse — AI / ML Engineer | Software Engineer"
 val ogImageUrl = siteUrl + "og-image.png"
 
 kobweb {
     app {
         index {
             head.add {
-                meta(name = "description", content = siteDescription)
                 meta(name = "author", content = "Vikramaditya Khupse")
                 // Matches the `surface` token in utils/theme/Tokens.kt.
                 meta(name = "theme-color", content = "#0B0C14")
                 link(rel = "canonical", href = siteUrl)
 
-                meta(content = "Vikramaditya Khupse — Portfolio") { attributes["property"] = "og:title" }
-                meta(content = siteDescription) { attributes["property"] = "og:description" }
+                meta(content = siteTitle) { attributes["property"] = "og:title" }
                 meta(content = "website") { attributes["property"] = "og:type" }
                 meta(content = siteUrl) { attributes["property"] = "og:url" }
                 meta(content = ogImageUrl) { attributes["property"] = "og:image" }
@@ -44,8 +42,7 @@ kobweb {
                 meta(content = "630") { attributes["property"] = "og:image:height" }
 
                 meta(name = "twitter:card", content = "summary_large_image")
-                meta(name = "twitter:title", content = "Vikramaditya Khupse — Portfolio")
-                meta(name = "twitter:description", content = siteDescription)
+                meta(name = "twitter:title", content = siteTitle)
                 meta(name = "twitter:image", content = ogImageUrl)
 
                 script(type = "application/ld+json") {
@@ -56,7 +53,7 @@ kobweb {
                               "@context": "https://schema.org",
                               "@type": "Person",
                               "name": "Vikramaditya Khupse",
-                              "jobTitle": "IT Engineer",
+                              "jobTitle": "AI / ML Engineer",
                               "url": "$siteUrl",
                               "sameAs": [
                                 "https://github.com/Phantom-VK",
