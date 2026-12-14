@@ -43,36 +43,44 @@ fun IconButton(
 enum class SocialIcon(
     val icon: String,
     val link: String,
-    val label: String
+    val label: String,
+    /** Event name sent to the visit tracker when this link is clicked. */
+    val action: String
 ) {
     Github(
         icon = Res.Icon.GITHUB,
         link = "https://github.com/Phantom-VK",
-        label = "GitHub profile"
+        label = "GitHub profile",
+        action = "github_click"
     ),
     GithubLight(
         icon = Res.Icon.GITHUB_LIGHT,
         link = "https://github.com/Phantom-VK",
-        label = "GitHub profile"
+        label = "GitHub profile",
+        action = "github_click"
     ),
     LinkedIn(
         icon = Res.Icon.LINKEDIN,
         link = "https://www.linkedin.com/in/vikramaditya-khupse-04838a259",
-        label = "LinkedIn profile"
+        label = "LinkedIn profile",
+        action = "linkedin_click"
     ),
     LinkedInLight(
         icon = Res.Icon.LINKEDIN_LIGHT,
         link = "https://www.linkedin.com/in/vikramaditya-khupse-04838a259",
-        label = "LinkedIn profile"
+        label = "LinkedIn profile",
+        action = "linkedin_click"
     ),
     Instagram(
         icon = Res.Icon.INSTAGRAM,
         link = "https://www.instagram.com/_vikramaditya__",
-        label = "Instagram profile"
+        label = "Instagram profile",
+        action = "instagram_click"
     ),
     InstagramLight(
         icon = Res.Icon.INSTAGRAM_LIGHT,
         link = "https://www.instagram.com/_vikramaditya__",
-        label = "Instagram profile"
+        label = "Instagram profile",
+        action = "instagram_click"
     )
 }

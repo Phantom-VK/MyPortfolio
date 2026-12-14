@@ -11,7 +11,9 @@ import com.varabyte.kobweb.silk.style.toModifier
 import com.varabyte.kobweb.silk.theme.colors.ColorMode
 import com.vikramaditya.portfolio.styles.IconButtonStyle
 import com.vikramaditya.portfolio.utils.Res
+import com.vikramaditya.portfolio.utils.reportAction
 import org.jetbrains.compose.web.css.DisplayStyle
+import org.jetbrains.compose.web.attributes.*
 import org.jetbrains.compose.web.dom.A
 
 /**
@@ -33,6 +35,7 @@ fun EmailButton(colorMode: ColorMode) {
             .ariaLabel("Send me an email")
             .toAttrs {
                 attr("title", "Email me")
+                onClick { reportAction("email_click") }
             }
     ) {
         Image(

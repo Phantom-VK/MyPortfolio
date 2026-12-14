@@ -19,6 +19,7 @@ import com.varabyte.kobweb.silk.style.selectors.hover
 import com.varabyte.kobweb.silk.style.toModifier
 import com.varabyte.kobweb.silk.theme.colors.ColorMode
 import com.vikramaditya.portfolio.utils.Res
+import com.vikramaditya.portfolio.utils.reportAction
 import com.vikramaditya.portfolio.utils.theme.Font
 import com.vikramaditya.portfolio.utils.theme.Radius
 import com.vikramaditya.portfolio.utils.theme.Space
@@ -76,6 +77,7 @@ fun ContactMeButton(email: String, modifier: Modifier = Modifier) {
     val c = colors(colorMode)
 
     fun openEmail() {
+        reportAction("email_click")
         window.open(email, "_blank")
     }
 
