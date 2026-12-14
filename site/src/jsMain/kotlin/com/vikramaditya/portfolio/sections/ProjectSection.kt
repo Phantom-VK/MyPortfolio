@@ -64,7 +64,7 @@ private val projects = listOf(
         imageUrl = "images/projectthumbnails/rfpilot.png",
         mainTechStack = "Python",
         otherTechStack = "Docling, DeepSeek, asyncio",
-        icons = listOf(Res.Logo.PYTHON_LOGO, Res.Logo.DEEPSEEK_LOGO, Res.Logo.PYCHARM_LOGO, Res.Logo.GITHUB_LOGO),
+        icons = listOf(Res.Logo.PYTHON_LOGO, Res.Logo.DEEPSEEK_LOGO, Res.Logo.GITHUB_LOGO),
         href = "https://github.com/Phantom-VK/RFPilot",
     ),
     Project(
@@ -88,7 +88,14 @@ private val projects = listOf(
         imageUrl = "images/projectthumbnails/mlpipeline.webp",
         mainTechStack = "Python · FastAPI",
         otherTechStack = "AWS, Docker, GitHub Actions",
-        icons = listOf(Res.Logo.PYTHON_LOGO, Res.Logo.PYCHARM_LOGO, Res.Logo.GITHUB_LOGO),
+        icons = listOf(
+            Res.Logo.PYTHON_LOGO,
+            Res.Logo.SCIKIT_LEARN_LOGO,
+            Res.Logo.FASTAPI_LOGO,
+            Res.Logo.AWS_LOGO,
+            Res.Logo.DOCKER_LOGO,
+            Res.Logo.GITHUB_LOGO,
+        ),
         href = "https://github.com/Phantom-VK",
     ),
     Project(
@@ -97,7 +104,7 @@ private val projects = listOf(
         imageUrl = "images/projectthumbnails/agentturing.webp",
         mainTechStack = "AI/ML",
         otherTechStack = "LangGraph, Qdrant, Tavily MCP, FastAPI",
-        icons = listOf(Res.Logo.PYTHON_LOGO, Res.Logo.PYCHARM_LOGO),
+        icons = listOf(Res.Logo.PYTHON_LOGO, Res.Logo.LANGGRAPH_LOGO, Res.Logo.GITHUB_LOGO),
         href = "https://github.com/Phantom-VK/agentturing",
     ),
     Project(
@@ -106,7 +113,7 @@ private val projects = listOf(
         imageUrl = "images/projectthumbnails/icrs.png",
         mainTechStack = "Spring Boot · React",
         otherTechStack = "PostgreSQL + pgvector, RAG, JWT",
-        icons = listOf(Res.Logo.JAVA_LOGO, Res.Logo.INTELLIJ_LOGO, Res.Logo.GITHUB_LOGO),
+        icons = listOf(Res.Logo.JAVA_LOGO, Res.Logo.SPRING_BOOT_LOGO, Res.Logo.GITHUB_LOGO),
         href = "https://github.com/Phantom-VK/icrs",
     ),
 )
