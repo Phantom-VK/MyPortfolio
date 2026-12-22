@@ -125,7 +125,8 @@ private fun captureTagsAndSelfFlag() {
     val params = runCatching {
         js("new URLSearchParams(window.location.search)")
     }.getOrNull() ?: return
-    fun param(name: String): String? = (params.asDynamic().get(name) as? String)?.trim()
+    // `params` is already `dynamic`, so asDynamic() would be emitted as a real JS call and throw.
+    fun param(name: String): String? = (params.get(name) as? String)?.trim()
 
     val session = window.sessionStorage
     param("src")?.takeIf { TagPattern.matches(it) }?.let { session.setItem(SrcKey, it) }
