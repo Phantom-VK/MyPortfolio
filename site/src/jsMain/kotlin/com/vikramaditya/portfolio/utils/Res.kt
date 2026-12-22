@@ -88,7 +88,7 @@ print(me.ship())"""
 ) {
     public static Experience current() {
         return new Experience(
-            "Agentic AI Automation Engineer Intern",
+            "Associate Agentic AI Automation Engineer",
             "Emplay Inc.",
             "Jun 2026 – Present",
             new String[]{

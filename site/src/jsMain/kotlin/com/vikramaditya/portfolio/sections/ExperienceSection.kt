@@ -32,7 +32,7 @@ private data class Experience(
 
 private val experiences = listOf(
     Experience(
-        role = "Agentic AI Automation Engineer Intern",
+        role = "Associate Agentic AI Automation Engineer",
         company = "Emplay Inc.",
         period = "Jun 2026 - Present · Remote",
         location = "Dublin, California, USA",
