@@ -58,7 +58,7 @@ fun PageLayout(
     VisitReporter(colorMode)
 
     LaunchedEffect(title) {
-        document.title = "Vikramaditya Khupse - $title"
+        document.title = title
     }
 
     DisposableEffect(Unit) {

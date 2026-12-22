@@ -12,7 +12,6 @@ import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.modifiers.*
 import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.compose.ui.toAttrs
-import com.varabyte.kobweb.core.rememberPageContext
 import com.varabyte.kobweb.silk.components.forms.Button
 import com.varabyte.kobweb.silk.components.graphics.Image
 import com.varabyte.kobweb.silk.components.text.SpanText
@@ -35,6 +34,7 @@ import com.vikramaditya.portfolio.utils.theme.colors
 import com.vikramaditya.portfolio.utils.theme.fontFace
 import com.vikramaditya.portfolio.utils.theme.textStyle
 import com.vikramaditya.portfolio.widgets.CodeBox
+import kotlinx.browser.window
 import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.ms
 import org.jetbrains.compose.web.css.px
@@ -162,7 +162,6 @@ val AccentButtonStyle = CssStyle {
 @Composable
 fun ProfileCard() {
     val c = colors(ColorMode.current)
-    val ctx = rememberPageContext()
 
     Div(attrs = HeroStyle.toModifier().id("home").toAttrs()) {
         Div(attrs = HeroCopyStyle.toModifier().toAttrs()) {
@@ -198,7 +197,11 @@ fun ProfileCard() {
             CodeBox()
 
             Div(attrs = HeroActionsStyle.toModifier().toAttrs()) {
-                AccentButton(text = "Resume") { ctx.router.navigateTo(Res.String.RESUME_URL) }
+                // A PDF served from public/, not a client-side route, so open it directly
+                // in a new tab rather than going through the Kobweb router.
+                AccentButton(text = "Resume") {
+                    window.open(Res.String.RESUME_URL, "_blank", "noopener,noreferrer")
+                }
                 SocialLinks()
             }
         }

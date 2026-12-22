@@ -32,13 +32,13 @@ private data class Experience(
 
 private val experiences = listOf(
     Experience(
-        role = "Agentic AI Automation Engineer Intern",
+        role = "Associate Agentic AI Automation Engineer",
         company = "Emplay Inc.",
         period = "Jun 2026 - Present · Remote",
         location = "Dublin, California, USA",
         highlights = listOf(
             "Worked on RAG and agentic AI fundamentals, then built AI agents and workflows into Emplay's internal software.",
-            "Built a monthly demand-forecasting system for a giant telecom company - a per-series model horse-race (ARIMA, SARIMA) forecasting outbound minutes 12 months out to size send-or-pay commitments.",
+            "Built a monthly demand-forecasting system for a Fortune 500 telecom company - a per-series model horse-race (ARIMA, SARIMA) forecasting outbound minutes 12 months out to size send-or-pay commitments.",
             "Took ownership of the ML forecasting codebase handed off from a senior engineer - built the UI prototype end-to-end, authored HLD/LLD/database schema docs, and worked directly with the client on requirements.",
         ),
     ),
@@ -145,6 +145,20 @@ private fun ExperienceEntry(
                     },
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                // Marks the role I'm in right now, so "what and where currently"
+                // reads at a glance instead of being inferred from a date range.
+                if (experience.period.contains("Present")) {
+                    SpanText(
+                        text = "CURRENT",
+                        modifier = Modifier
+                            .textStyle(Type.Micro)
+                            .fontFace(Font.DISPLAY)
+                            .color(colors.accent)
+                            .border(1.px, LineStyle.Solid, colors.accent)
+                            .borderRadius(4.px)
+                            .padding(topBottom = 1.px, leftRight = 6.px)
+                    )
+                }
                 SpanText(
                     text = experience.period,
                     modifier = Modifier

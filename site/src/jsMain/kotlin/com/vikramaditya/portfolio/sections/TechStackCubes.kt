@@ -34,36 +34,38 @@ fun TechStackCubes(){
         numColumns = numColumns(base = 1, sm = 1, lg = 3)
 
     ) {
+        // Every face is a skill listed in the resume's Technical Skills section (tools
+        // like IDEs are left out on purpose). Three cubes of six, grouped by theme.
         Cube3D(
             icons = listOf(
-                Res.Logo.LANGGRAPH_LOGO to "LangGraph",
-                Res.Logo.KOTLIN_LOGO to "Kotlin",
-                Res.Logo.CHATGPT_LOGO to "ChatGPT",
                 Res.Logo.PYTHON_LOGO to "Python",
+                Res.Logo.LANGGRAPH_LOGO to "LangGraph",
+                Res.Logo.TENSORFLOW_LOGO to "TensorFlow",
+                Res.Logo.KERAS_LOGO to "Keras",
+                Res.Logo.SCIKIT_LEARN_LOGO to "scikit-learn",
+                Res.Logo.JUPYTER_LOGO to "Jupyter",
+            )
+        )
+
+        Cube3D(
+            icons = listOf(
                 Res.Logo.JAVA_LOGO to "Java",
+                Res.Logo.KOTLIN_LOGO to "Kotlin",
+                Res.Logo.FASTAPI_LOGO to "FastAPI",
+                Res.Logo.DJANGO_LOGO to "Django",
+                Res.Logo.SPRING_BOOT_LOGO to "Spring Boot",
                 Res.Logo.POSTGRESQL_LOGO to "PostgreSQL",
             )
         )
 
         Cube3D(
             icons = listOf(
-                Res.Logo.UBUNTU_LOGO to "Ubuntu",
-                Res.Logo.VSCODE_LOGO to "VS Code",
-                Res.Logo.ANDROID_LOGO to "Android",
-                Res.Logo.FIGMA_LOGO to "Figma",
-                Res.Logo.INTELLIJ_LOGO to "IntelliJ IDEA",
-                Res.Logo.PYCHARM_LOGO to "PyCharm"
-            )
-        )
-
-        Cube3D(
-            icons = listOf(
-                Res.Logo.CMP_LOGO to "Compose Multiplatform",
-                Res.Logo.FLASK_LOGO to "Flask",
+                Res.Logo.AWS_LOGO to "AWS",
+                Res.Logo.DOCKER_LOGO to "Docker",
+                Res.Logo.GITHUB_ACTIONS_LOGO to "GitHub Actions",
+                Res.Logo.LINUX_LOGO to "Linux",
                 Res.Logo.GIT_LOGO to "Git",
-                Res.Logo.DJANGO_LOGO to "Django",
-                Res.Logo.GITHUB_LOGO to "GitHub",
-                Res.Logo.FIREBASE_LOGO to "Firebase",
+                Res.Logo.POSTMAN_LOGO to "Postman",
             )
         )
     }

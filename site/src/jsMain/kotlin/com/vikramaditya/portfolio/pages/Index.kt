@@ -33,12 +33,15 @@ private fun RevealedSection(
     if (animateBody) Reveal(delayMs = 90) { body() } else body()
 }
 
+// Browser-tab title. Mirrors `siteTitle` in site/build.gradle.kts (og:title / twitter:title).
+private const val HOME_PAGE_TITLE = "Vikramaditya Khupse — AI / ML Engineer | Software Engineer"
+
 @Page
 @Composable
 fun HomePage() {
     val c = colors(ColorMode.current)
 
-    PageLayout(title = "Home") {
+    PageLayout(title = HOME_PAGE_TITLE) {
         Column(
             modifier = Modifier
                 .zIndex(1)
@@ -55,8 +58,9 @@ fun HomePage() {
             ProfileCard()
 
             RevealedSection("About Me", id = "about-me") { AboutMe() }
-            RevealedSection("Education", id = "education") { EducationSection() }
+
             RevealedSection("Experience", id = "experience") { ExperienceSection() }
+            RevealedSection("Education", id = "education") { EducationSection() }
             RevealedSection("What I do?", id = "what-i-do") { WhatIDo() }
             RevealedSection("Achievements", id = "achievements", animateBody = false) { AchievementsSection() }
             RevealedSection("Certifications", id = "certifications", animateBody = false) { CertificationsSection() }
