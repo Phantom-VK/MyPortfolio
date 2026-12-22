@@ -77,7 +77,7 @@ fun AboutMe() {
         SpanText(
             // The lead line above carries the "I love computers" idea, and Experience
             // owns what I'm doing now and where, so neither is repeated here.
-            text = "AI/ML engineer and full-stack developer. AWS Certified Cloud and AI Practitioner" +
+            text = "AI/ML engineer and full-stack developer. AWS Certified Cloud and AI Practitioner. " +
                     "Qualified GATE Data Science & AI 2026, with a paper published at IEEE RCSM 2025.",
             modifier = Modifier
                 .textStyle(Type.Body)
