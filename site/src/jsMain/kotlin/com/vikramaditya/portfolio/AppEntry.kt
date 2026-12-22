@@ -11,20 +11,19 @@ import com.varabyte.kobweb.silk.init.registerStyleBase
 import com.varabyte.kobweb.silk.theme.colors.ColorMode
 import com.varabyte.kobweb.silk.theme.colors.loadFromLocalStorage
 import com.varabyte.kobweb.silk.theme.colors.saveToLocalStorage
-import com.varabyte.kobweb.silk.theme.colors.systemPreference
 import com.vikramaditya.portfolio.utils.theme.Font
 import com.vikramaditya.portfolio.utils.theme.Type
 import com.vikramaditya.portfolio.utils.theme.fontFace
 import com.vikramaditya.portfolio.utils.theme.textStyle
 
 /**
- * Honour the visitor's saved choice, falling back to their OS preference rather
- * than forcing dark. Previously this hardcoded DARK, so the theme toggle reset
- * on every reload.
+ * Honour the visitor's saved choice, otherwise default to dark (the site's
+ * identity) regardless of the OS preference. Previously this hardcoded DARK,
+ * so the theme toggle reset on every reload.
  */
 @InitSilk
 fun initColorMode(ctx: InitSilkContext) {
-    ctx.config.initialColorMode = ColorMode.loadFromLocalStorage() ?: ColorMode.systemPreference
+    ctx.config.initialColorMode = ColorMode.loadFromLocalStorage() ?: ColorMode.DARK
 }
 
 /**

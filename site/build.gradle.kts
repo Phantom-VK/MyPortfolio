@@ -82,7 +82,7 @@ kobweb {
                                 var saved = window.localStorage.getItem('silk-color-mode');
                                 var dark = saved
                                   ? saved.toUpperCase().indexOf('DARK') >= 0
-                                  : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                                  : true; // dark unless the visitor has picked light
                                 var root = document.documentElement;
                                 root.classList.remove('silk-light', 'silk-dark');
                                 root.classList.add(dark ? 'silk-dark' : 'silk-light');
