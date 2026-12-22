@@ -23,6 +23,8 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     testImplementation(libs.junit.jupiter)
+    // Gradle 9 no longer supplies the launcher itself; 1.10.x matches Jupiter 5.10.x.
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.10.2")
 }
 
 tasks.test {

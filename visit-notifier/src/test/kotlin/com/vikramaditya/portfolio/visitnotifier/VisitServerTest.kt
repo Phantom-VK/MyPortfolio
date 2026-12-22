@@ -96,6 +96,75 @@ class VisitServerTest {
         assertEquals(429, third.statusCode())
     }
 
+    @Test
+    fun `tags and visitor id reach the email`() {
+        val response = post(validPayload(extra = """, "src": "resume", "ref": "acme-hr", "visitorId": "visitor-12345", "visitCount": 3"""))
+
+        assertEquals(HttpURLConnection.HTTP_ACCEPTED, response.statusCode())
+        val visit = emailSender.visits.single().payload
+        assertEquals("resume", visit.src)
+        assertEquals("acme-hr", visit.ref)
+        assertEquals(3, visit.visitCount)
+    }
+
+    @Test
+    fun `tag with spaces or header characters is rejected`() {
+        val response = post(validPayload(extra = """, "ref": "evil\r\nBcc: x@y.z" """))
+
+        assertEquals(HttpURLConnection.HTTP_BAD_REQUEST, response.statusCode())
+        assertEquals(0, emailSender.visits.size)
+    }
+
+    @Test
+    fun `bot user agent is accepted but not emailed`() {
+        val response = post(validPayload(userAgent = "Mozilla/5.0 (compatible; Googlebot/2.1)"))
+
+        assertEquals(HttpURLConnection.HTTP_ACCEPTED, response.statusCode())
+        assertTrue(response.body().contains("bot_ignored"))
+        assertEquals(0, emailSender.visits.size)
+    }
+
+    @Test
+    fun `resume action sends an alert once per session`() {
+        val first = postAction(actionPayload("resume_open"))
+        val second = postAction(actionPayload("resume_open"))
+
+        assertEquals(HttpURLConnection.HTTP_ACCEPTED, first.statusCode())
+        assertTrue(second.body().contains("duplicate_suppressed"))
+        assertEquals(1, emailSender.actions.size)
+        assertEquals("resume_open", emailSender.actions.first().payload.action)
+    }
+
+    @Test
+    fun `social click is logged but not emailed`() {
+        val response = postAction(actionPayload("github_click"))
+
+        assertEquals(HttpURLConnection.HTTP_ACCEPTED, response.statusCode())
+        assertEquals(0, emailSender.actions.size)
+    }
+
+    @Test
+    fun `unknown action is rejected`() {
+        val response = postAction(actionPayload("drop_table"))
+
+        assertEquals(HttpURLConnection.HTTP_BAD_REQUEST, response.statusCode())
+        assertEquals(0, emailSender.actions.size)
+    }
+
+    private fun postAction(body: String): HttpResponse<String> {
+        val request = HttpRequest.newBuilder(URI("$baseUrl/api/action"))
+            .header("Origin", "http://localhost:8080")
+            .header("Content-Type", "application/json")
+            .header("User-Agent", "ExampleBrowser")
+            .header("X-Forwarded-For", "203.0.113.5")
+            .POST(HttpRequest.BodyPublishers.ofString(body))
+            .build()
+        return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString())
+    }
+
+    private fun actionPayload(action: String) =
+        """{"action": "$action", "path": "/", "sessionId": "session-1234", "src": "linkedin-profile"}"""
+
     private fun post(body: String): HttpResponse<String> {
         val request = HttpRequest.newBuilder(URI("$baseUrl/api/visit"))
             .header("Origin", "http://localhost:8080")
@@ -109,12 +178,14 @@ class VisitServerTest {
     private fun validPayload(
         path: String = "/",
         sessionId: String = "session-1234",
+        userAgent: String = "ExampleBrowser",
+        extra: String = "",
     ): String {
         return """
             {
               "path": "$path",
               "referrer": "https://google.com/",
-              "userAgent": "ExampleBrowser",
+              "userAgent": "$userAgent",
               "language": "en-US",
               "viewportWidth": 1440,
               "viewportHeight": 900,
@@ -122,16 +193,21 @@ class VisitServerTest {
               "screenWidth": 1440,
               "screenHeight": 900,
               "colorMode": "dark",
-              "sessionId": "$sessionId"
+              "sessionId": "$sessionId"$extra
             }
         """.trimIndent()
     }
 
     private class FakeEmailSender : EmailSender {
         val visits = CopyOnWriteArrayList<AcceptedVisit>()
+        val actions = CopyOnWriteArrayList<AcceptedAction>()
 
         override fun sendVisitNotification(visit: AcceptedVisit) {
             visits += visit
+        }
+
+        override fun sendActionNotification(action: AcceptedAction) {
+            actions += action
         }
     }
 }

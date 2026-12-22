@@ -30,6 +30,14 @@ class VisitHandler(
         }
     }
 
+    fun handleAction(exchange: HttpExchange) {
+        when (exchange.requestMethod.uppercase()) {
+            "OPTIONS" -> handlePreflight(exchange)
+            "POST" -> handleActionPost(exchange)
+            else -> respond(exchange, HttpURLConnection.HTTP_BAD_METHOD, "method_not_allowed")
+        }
+    }
+
     fun handleHealth(exchange: HttpExchange) {
         if (exchange.requestMethod.uppercase() != "GET") {
             respond(exchange, HttpURLConnection.HTTP_BAD_METHOD, "method_not_allowed")
@@ -100,6 +108,13 @@ class VisitHandler(
             return
         }
 
+        if (BotDetector.isBot(payload.userAgent ?: metadata.userAgentHeader)) {
+            logger.info("visit_bot_ignored ip=${metadata.ip} ua=${payload.userAgent ?: metadata.userAgentHeader}")
+            withCors(exchange.responseHeaders, origin)
+            respond(exchange, HttpURLConnection.HTTP_ACCEPTED, "bot_ignored")
+            return
+        }
+
         if (!deduper.shouldProcess(payload.sessionId, payload.path)) {
             logger.info("visit_suppressed ip=${metadata.ip} path=${payload.path} session=${payload.sessionId}")
             withCors(exchange.responseHeaders, origin)
@@ -135,6 +150,77 @@ class VisitHandler(
         // --- Step 2: Write HTTP response (broken pipe here is NOT a real failure) ---
         logger.info("visit_accepted ip=${metadata.ip} path=${payload.path}")
         withCors(exchange.responseHeaders, origin)
+        safeRespond(exchange, HttpURLConnection.HTTP_ACCEPTED, "accepted", metadata.ip)
+    }
+
+    private fun handleActionPost(exchange: HttpExchange) {
+        val origin = exchange.requestHeaders.getFirst("Origin")
+        val metadata = extractRequestMetadata(exchange)
+
+        if (!isOriginAllowed(origin)) {
+            logger.warning("action_rejected_origin ip=${metadata.ip} origin=$origin")
+            respond(exchange, HttpURLConnection.HTTP_FORBIDDEN, "origin_not_allowed")
+            return
+        }
+        withCors(exchange.responseHeaders, origin)
+
+        if (!rateLimiter.allow(metadata.ip)) {
+            logger.warning("action_rate_limited ip=${metadata.ip}")
+            respond(exchange, 429, "rate_limited")
+            return
+        }
+
+        val rawBody = try {
+            readRequestBody(exchange, config.maxPayloadBytes)
+        } catch (_: PayloadTooLargeException) {
+            respond(exchange, HttpURLConnection.HTTP_BAD_REQUEST, "payload_too_large")
+            return
+        }
+
+        val payload = try {
+            json.decodeFromString<ActionPayload>(rawBody)
+        } catch (e: SerializationException) {
+            logger.warning("action_parse_failed ip=${metadata.ip} error=${e.message}")
+            respond(exchange, HttpURLConnection.HTTP_BAD_REQUEST, "invalid_json")
+            return
+        }
+
+        try {
+            VisitValidator.validate(payload)
+        } catch (validationError: VisitValidationException) {
+            logger.warning("action_validation_failed ip=${metadata.ip} error=${validationError.message}")
+            respond(exchange, HttpURLConnection.HTTP_BAD_REQUEST, validationError.message ?: "invalid_payload")
+            return
+        }
+
+        if (BotDetector.isBot(metadata.userAgentHeader)) {
+            respond(exchange, HttpURLConnection.HTTP_ACCEPTED, "bot_ignored")
+            return
+        }
+
+        // One alert per session per action, so a double-click or a re-open is not a second email.
+        val dedupeKey = "action:${payload.action}"
+        if (!deduper.shouldProcess(payload.sessionId, dedupeKey)) {
+            respond(exchange, HttpURLConnection.HTTP_ACCEPTED, "duplicate_suppressed")
+            return
+        }
+
+        logger.info(
+            "action_received ip=${metadata.ip} action=${payload.action} src=${payload.src} " +
+                "ref=${payload.ref} visitor=${payload.visitorId}"
+        )
+
+        if (payload.action in ActionPolicy.alerting) {
+            val accepted = AcceptedAction(payload, metadata, Instant.now(clock).toString())
+            try {
+                emailSender.sendActionNotification(accepted)
+            } catch (sendError: Exception) {
+                deduper.release(payload.sessionId, dedupeKey)
+                logger.log(Level.SEVERE, "action_email_failed action=${payload.action} error=${sendError.message}", sendError)
+                safeRespond(exchange, HttpURLConnection.HTTP_INTERNAL_ERROR, "send_failed", metadata.ip)
+                return
+            }
+        }
         safeRespond(exchange, HttpURLConnection.HTTP_ACCEPTED, "accepted", metadata.ip)
     }
 

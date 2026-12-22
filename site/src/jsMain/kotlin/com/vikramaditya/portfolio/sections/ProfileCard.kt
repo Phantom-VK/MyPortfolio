@@ -26,6 +26,7 @@ import com.vikramaditya.portfolio.components.IconButton
 import com.vikramaditya.portfolio.components.SocialIcon
 import com.vikramaditya.portfolio.styles.SocialIconStyle
 import com.vikramaditya.portfolio.utils.Res
+import com.vikramaditya.portfolio.utils.reportAction
 import com.vikramaditya.portfolio.utils.theme.Font
 import com.vikramaditya.portfolio.utils.theme.Radius
 import com.vikramaditya.portfolio.utils.theme.Space
@@ -200,6 +201,7 @@ fun ProfileCard() {
                 // A PDF served from public/, not a client-side route, so open it directly
                 // in a new tab rather than going through the Kobweb router.
                 AccentButton(text = "Resume") {
+                    reportAction("resume_open")
                     window.open(Res.String.RESUME_URL, "_blank", "noopener,noreferrer")
                 }
                 SocialLinks()
@@ -253,7 +255,8 @@ fun SocialLinks() {
                 modifier = SocialIconStyle.toModifier().cursor(Cursor.Pointer),
                 icon = it.icon,
                 link = it.link,
-                label = it.label
+                label = it.label,
+                onClick = { reportAction(it.action) }
             )
         }
     }
